@@ -47,7 +47,10 @@ Write-Host "==> Staging exiftool from zip..." -ForegroundColor Cyan
 $staging = "$root\setup\staging\exiftool"
 if (Test-Path $staging) { Remove-Item $staging -Recurse -Force }
 New-Item -ItemType Directory -Path $staging -Force | Out-Null
-Expand-Archive -Path "$root\resources\bin\exiftool-13.59.zip" -DestinationPath $staging -Force
+# Expand-Archive fails on some hosts ("Cannot find an overload for ExtractToDirectory"),
+# so call .NET directly. $staging was just recreated empty, so no overwrite is needed.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::ExtractToDirectory("$root\resources\bin\exiftool-13.59.zip", $staging)
 
 # The zip contains ExifTool.exe + exiftool_files\. Normalize the launcher name
 # to exiftool.exe so the runtime discovery contract ({app}\tools\exiftool\exiftool.exe)

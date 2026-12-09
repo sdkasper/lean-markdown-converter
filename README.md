@@ -49,7 +49,7 @@ Note: M4A transcription was completely broken in v1.x due to a stdin - pipe limi
    - **Core** (required) - the app itself (~120 MB)
    - **Audio** (optional) - ffmpeg + ffprobe for MP3/M4A/WAV transcription (~226 MB)
    - **ExifTool** (optional, default - checked) - image metadata extraction (~40 MB)
-3. Click Install. Shortcuts are created in your Start Menu.
+3. Click Install. The app goes into `C:\Program Files\LeanProductivity\Lean Markdown Converter` by default (shared `LeanProductivity` folder for all LeanProductivity products), and shortcuts are created in your Start Menu.
 
 **Upgrading from v1.x**: If you have v1 installed, the installer will preserve your settings. Keep the **Audio** component checked unless you don't need audio transcription.
 

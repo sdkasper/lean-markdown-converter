@@ -10,7 +10,7 @@
 ; (the [Files] exiftool source below). Paths are relative to this .iss file.
 
 #define MyAppName "Lean Markdown Converter"
-#define MyAppVersion "2.0.1"
+#define MyAppVersion "2.0.2"
 #define MyAppPublisher "LeanProductivity"
 #define MyAppURL "https://sascha-kasper.com"
 #define MyAppExeName "LPMarkdownConverter.exe"
@@ -25,7 +25,7 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 
 ; Install location and privileges
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={autopf}\LeanProductivity\{#MyAppName}
 DefaultGroupName={#MyAppName}
 PrivilegesRequiredOverridesAllowed=dialog
 UninstallDisplayIcon={app}\{#MyAppExeName}
