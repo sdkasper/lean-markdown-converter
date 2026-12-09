@@ -206,3 +206,8 @@ cython_debug/
 # Installer build staging (extracted exiftool zip)
 setup/staging/
 selftest_report.json
+# Local Claude Code config, skill copies and worktrees
+.claude/
+# Local dense-page OCR test fixtures (third-party paper pages, 14 MB)
+Input/Demo Files/Media/test png.png
+Input/Demo Files/Media/test png llm.png
