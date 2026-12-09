@@ -362,6 +362,12 @@ def _convert_png_through_engine(monkeypatch, tmp_path, config):
     from core.scanner import ConversionTask
 
     _install_fake_openai(monkeypatch)
+    # MarkItDown's ImageConverter reads EXIFTOOL_PATH at construction and runs it
+    # unconditionally. A stale value inherited from the shell (e.g. left over from
+    # a removed installer-set user env var) points at a missing exe and turns every
+    # image into 'error'. These tests are about the LLM request, not exiftool, so
+    # make them independent of the machine's exiftool setup.
+    monkeypatch.delenv("EXIFTOOL_PATH", raising=False)
     md = build_markitdown(config)
 
     src = tmp_path / "sample.png"
